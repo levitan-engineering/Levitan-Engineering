@@ -20,50 +20,37 @@ function ReviewCard({ quote, displayQuote, name }: { quote: string; displayQuote
 }
 
 export default function Reviews() {
-  const [expanded, setExpanded] = useState(false);
-  const root = useRef<HTMLElement>(null);
-  const toggle = useRef<HTMLButtonElement>(null);
-  const revealed = useRef(new WeakSet<Element>());
+  const track = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: true, end: false });
 
-  useEffect(() => {
-    const section = root.current;
-    if (!section || !window.IntersectionObserver) return;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const elements = Array.from(section.querySelectorAll<HTMLElement>("[data-review-reveal]"));
-    const observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.remove("review-awaiting");
-          revealed.current.add(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.08 });
-    function respectMotionPreference() {
-      observer.disconnect();
-      elements.forEach(element => {
-        if (motion.matches) {
-          element.classList.remove("review-awaiting");
-        } else if (!revealed.current.has(element) && !element.closest('[aria-hidden="true"]')) {
-          element.classList.add("review-awaiting");
-          observer.observe(element);
-        }
-      });
-    }
-    respectMotionPreference();
-    motion.addEventListener("change", respectMotionPreference);
-    return () => {
-      observer.disconnect();
-      motion.removeEventListener("change", respectMotionPreference);
-    };
-  }, [expanded]);
-
-  function toggleReviews() {
-    if (expanded) toggle.current?.focus();
-    setExpanded(value => !value);
+  function updateEdges() {
+    const el = track.current;
+    if (!el) return;
+    const distance = Math.abs(el.scrollLeft);
+    setEdges({ start: distance < 2, end: distance >= el.scrollWidth - el.clientWidth - 2 });
   }
 
-  return <section ref={root} className="customer-reviews section" id="reviews" aria-labelledby="reviews-title">
+  useEffect(() => {
+    updateEdges();
+    const el = track.current;
+    if (!el) return;
+    const observer = new ResizeObserver(updateEdges);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  function move(direction: "next" | "previous") {
+    const el = track.current;
+    if (!el) return;
+    const card = el.querySelector<HTMLElement>(".customer-review");
+    const step = card ? card.getBoundingClientRect().width + 22 : el.clientWidth;
+    el.scrollBy({
+      left: direction === "next" ? -step : step,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  }
+
+  return <section className="customer-reviews section" id="reviews" aria-labelledby="reviews-title">
     <div className="reviews-heading" data-review-reveal>
       <p className="eyebrow">לקוחות ממליצים</p>
       <h2 id="reviews-title"><span>המקצועיות שלנו.</span> <span>הביטחון שלכם.</span></h2>
@@ -71,12 +58,22 @@ export default function Reviews() {
       <p className="reviews-intro">המלצות מלקוחות שליוויתי באופן אישי לאורך שנות ניסיוני בתחום בדק הבית ואיכות הבנייה.</p>
     </div>
     <div className="reviews-trust" data-review-reveal><span className="review-stars" aria-hidden="true">★★★★★</span><span>מבוסס על {reviews.length} חוות דעת של לקוחות</span></div>
-    <div className="reviews-grid">{reviews.slice(0, 4).map(review => <ReviewCard key={review.name} {...review} />)}</div>
-    <div className="reviews-expand-controls"><button ref={toggle} className="reviews-expand-button" type="button" aria-expanded={expanded} aria-controls="additional-customer-reviews" onClick={toggleReviews}>{expanded ? "הצגת פחות חוות דעת" : "לצפייה בכל חוות הדעת"}<span aria-hidden="true">{expanded ? "↑" : "←"}</span></button></div>
-    <div id="additional-customer-reviews" className={`reviews-expansion${expanded ? " is-expanded" : ""}`} inert={!expanded} aria-hidden={!expanded}>
-      <div className="reviews-expansion-inner"><div className="reviews-grid">{reviews.slice(4).map(review => <ReviewCard key={review.name} {...review} />)}</div></div>
+    <div className="reviews-carousel">
+      <div className="reviews-carousel-controls" aria-label="ניווט בין המלצות">
+        <button type="button" aria-label="ההמלצות הקודמות" aria-controls="customer-reviews-track" disabled={edges.start} onClick={() => move("previous")}>→</button>
+        <span>גללו ימינה ושמאלה לקריאת ההמלצות</span>
+        <button type="button" aria-label="ההמלצות הבאות" aria-controls="customer-reviews-track" disabled={edges.end} onClick={() => move("next")}>←</button>
+      </div>
+      <div ref={track} id="customer-reviews-track" className="reviews-carousel-track" dir="rtl" tabIndex={0} role="region" aria-label="המלצות לקוחות — גלילה אופקית" onScroll={updateEdges} onKeyDown={event => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          move(event.key === "ArrowLeft" ? "next" : "previous");
+        }
+      }}>
+        {reviews.map(review => <ReviewCard key={review.name} {...review} />)}
+      </div>
     </div>
-    {expanded && <button className="reviews-collapse-bottom" type="button" onClick={toggleReviews}>צמצום חוות הדעת ↑</button>}
     <p className="reviews-bridge" data-review-reveal>הם כבר בחרו לבדוק בראש שקט. <strong>עכשיו תורכם.</strong></p>
     <div className="reviews-cta" aria-labelledby="reviews-cta-title">
       <p className="eyebrow">הנכס שלכם. השקט שלכם.</p>
