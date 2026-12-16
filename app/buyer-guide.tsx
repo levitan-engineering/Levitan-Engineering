@@ -38,9 +38,9 @@ const topics: { label: string; title: string; copy: string; icon: IconKind; deta
 ];
 
 const stages: { title: string; copy: string; icon: IconKind }[] = [
-  { title: "לפני מסירת הדירה", icon: "plan", copy: "בדיקה לפני המסירה, כאשר מתאפשרת גישה לנכס, יכולה לסייע בזיהוי ובתיעוד ליקויים לפני קבלת המפתח." },
-  { title: "לאחר קבלת המפתח", icon: "home", copy: "גם לאחר המסירה ניתן לבצע בדיקה מקצועית, לאתר ליקויים ולפנות לקבלן לטיפול בהתאם לנסיבות." },
-  { title: "במהלך תקופת הבדק", icon: "calendar", copy: "ניתן לתעד ליקויים שהתגלו במהלך השימוש בדירה ולבחון את הצורך בפנייה לקבלן בהתאם לדין, להסכם ולנסיבות." },
+  { title: "לפני מסירת הדירה", icon: "plan", copy: "מאתרים ומתעדים ליקויים לפני קבלת המפתח, כשמתאפשרת גישה לדירה." },
+  { title: "לאחר קבלת המפתח", icon: "home", copy: "בודקים את הדירה ומתעדים ממצאים לצורך פנייה מסודרת לקבלן." },
+  { title: "במהלך תקופת הבדק", icon: "calendar", copy: "מתעדים ליקויים שהתגלו במגורים ובוחנים פנייה לקבלן בהתאם לדין ולהסכם." },
 ];
 
 function TopicCard({ topic, index }: { topic: typeof topics[number]; index: number }) {
@@ -92,7 +92,7 @@ export default function BuyerGuide() {
       <div className="guide-topics">{topics.map((topic, index) => <TopicCard key={topic.label} topic={topic} index={index} />)}</div>
       <section className="guide-timing" aria-labelledby="guide-timing-title">
         <div className="guide-section-heading" data-guide-reveal><p className="guide-eyebrow">הבדיקה בזמן שלכם</p><h3 id="guide-timing-title">מתי כדאי לבצע בדיקת בדק בית?</h3></div>
-        <ol className="guide-stages">{stages.map((stage, index) => <li key={stage.title} data-guide-reveal style={{ "--guide-delay": `${index * 100}ms` } as CSSProperties}><span className="guide-stage-icon"><GuideIcon kind={stage.icon} /></span><div><h4>{stage.title}</h4><p>{stage.copy}</p></div></li>)}</ol>
+        <ol className="guide-stages">{stages.map((stage, index) => <li key={stage.title} data-guide-reveal style={{ "--guide-delay": `${index * 100}ms` } as CSSProperties}><span className="guide-stage-icon" aria-hidden="true">{index + 1}</span><div><h4>{stage.title}</h4><p>{stage.copy}</p></div></li>)}</ol>
       </section>
       <aside className="guide-press" aria-labelledby="guide-press-title" data-guide-reveal>
         <div className="guide-press-brand"><p className="guide-eyebrow">ידע מקצועי מהתקשורת</p><span lang="en" dir="ltr">TheMarker</span><small>כתבת רקע · 2014</small></div>
