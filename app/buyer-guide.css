@@ -80,3 +80,15 @@
 .buyer-guide .guide-contact h3{max-width:30ch;margin-inline:auto}
 @media(max-width:700px){.buyer-guide .guide-topic{padding:19.8px}.buyer-guide .guide-card-top{margin-bottom:16.2px}.buyer-guide .guide-topic h3{margin-bottom:10.8px}.buyer-guide .guide-disclosure{margin-top:18px}.buyer-guide .guide-contact{scroll-margin-top:86px}}
 @media(max-width:360px){.buyer-guide .guide-topic{padding:18px}}
+
+/* Simple numbered timing cards, without the decorative timeline. */
+.buyer-guide .guide-timing{background:#fff;border:1px solid #e0e6eb;border-radius:12px;padding:36px 28px}
+.buyer-guide .guide-section-heading{margin-bottom:28px}
+.buyer-guide .guide-stages{gap:0}
+.buyer-guide .guide-stages::before{display:none}
+.buyer-guide .guide-stages li{text-align:start;padding:0 24px}
+.buyer-guide .guide-stages li+li{border-inline-start:1px solid #e0e6eb}
+.buyer-guide .guide-stage-icon{width:34px;height:34px;margin:0 0 14px;border:0;border-radius:8px;background:#eef2f5;color:#173249;font:600 17px/1 Heebo,sans-serif}
+.buyer-guide .guide-stages h4{font-size:18px;margin-bottom:8px}
+.buyer-guide .guide-stages p{font-size:16px;line-height:1.7}
+@media(max-width:700px){.buyer-guide .guide-timing{padding:26px 20px}.buyer-guide .guide-stages{gap:0}.buyer-guide .guide-stages li{grid-template-columns:34px minmax(0,1fr);gap:14px;padding:18px 0}.buyer-guide .guide-stages li:first-child{padding-top:0}.buyer-guide .guide-stages li:last-child{padding-bottom:0}.buyer-guide .guide-stages li+li{border-inline-start:0;border-top:1px solid #e0e6eb}.buyer-guide .guide-stage-icon{width:34px;height:34px;margin:0}.buyer-guide .guide-stages h4{font-size:17px}.buyer-guide .guide-stages p{font-size:15px}.buyer-guide .guide-section-heading{margin-bottom:24px}}
