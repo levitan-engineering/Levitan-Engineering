@@ -658,3 +658,12 @@ section[id]{scroll-margin-top:112px}
 @media(max-width:1000px){.customer-reviews .reviews-carousel-track{grid-auto-columns:calc((100% - 22px)/2)}}
 @media(max-width:700px){.customer-reviews .reviews-carousel-track{grid-auto-columns:88%;gap:22px}.reviews-carousel-controls{gap:12px}.reviews-carousel-controls span{font-size:13px}.reviews-carousel-controls button{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.customer-reviews .reviews-carousel-track{scroll-behavior:auto}}
+
+/* Reference layout: two synchronized rows with customer identity above each quote. */
+.customer-reviews .reviews-carousel-track{grid-template-rows:repeat(2,auto);align-items:stretch}
+.customer-reviews .reviews-carousel-track>.customer-review{border-top:1px solid #dce3eb;border-radius:20px;padding:24px;box-shadow:0 9px 22px rgb(21 46 67/.07)}
+.customer-reviews .reviews-carousel-track .customer-review figcaption{order:-2;border-top:0;padding-top:0;margin:0 0 16px;display:flex;align-items:center}
+.customer-reviews .reviews-carousel-track .review-avatar{width:44px;height:44px;background:#f4f7f8;border:2px solid #c5a46b}
+.customer-reviews .reviews-carousel-track .review-stars{order:-1;font-size:15px}
+.customer-reviews .reviews-carousel-track .customer-review blockquote{font-size:16px;line-height:1.85;margin:12px 0 0}
+@media(max-width:700px){.customer-reviews .reviews-carousel-track{grid-template-rows:auto;grid-auto-columns:88%}.customer-reviews .reviews-carousel-track>.customer-review{padding:22px}}
