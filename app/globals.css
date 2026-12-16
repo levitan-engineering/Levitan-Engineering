@@ -644,3 +644,17 @@ section[id]{scroll-margin-top:112px}
 /* One vector mark for WhatsApp actions throughout the site. */
 .business-whatsapp-icon{display:inline-block;width:20px;height:20px;min-width:20px;flex:none;vertical-align:middle}
 .hero-actions .business-whatsapp-icon,.footer-cta .business-whatsapp-icon{width:20px;height:20px}
+
+/* Horizontal customer stories: RTL touch scrolling and keyboard navigation. */
+.customer-reviews .reviews-carousel{max-width:1180px;margin-inline:auto;min-width:0}
+.reviews-carousel-controls{display:flex;align-items:center;justify-content:center;gap:18px;margin-bottom:20px}
+.reviews-carousel-controls span{font-size:15px;color:#536579;text-align:center}
+.reviews-carousel-controls button{flex:none;width:46px;height:46px;min-height:44px;border:1px solid #c5a46b;border-radius:50%;background:#fff;color:#173249;font-size:24px;cursor:pointer}
+.reviews-carousel-controls button:disabled{opacity:.35;cursor:default}
+.customer-reviews .reviews-carousel-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 44px)/3);gap:22px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:4px;padding:8px 4px 22px;scrollbar-width:thin;scrollbar-color:#a48143 #e3e8ed}
+.customer-reviews .reviews-carousel-track>.customer-review{margin:0;height:100%;scroll-snap-align:start;display:flex;flex-direction:column;opacity:1;translate:none}
+.customer-reviews .reviews-carousel-track .customer-review figcaption{margin-top:auto}
+.customer-reviews .reviews-carousel-track:focus-visible{outline:3px solid #b38b48;outline-offset:4px;border-radius:14px}
+@media(max-width:1000px){.customer-reviews .reviews-carousel-track{grid-auto-columns:calc((100% - 22px)/2)}}
+@media(max-width:700px){.customer-reviews .reviews-carousel-track{grid-auto-columns:88%;gap:22px}.reviews-carousel-controls{gap:12px}.reviews-carousel-controls span{font-size:13px}.reviews-carousel-controls button{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){.customer-reviews .reviews-carousel-track{scroll-behavior:auto}}
