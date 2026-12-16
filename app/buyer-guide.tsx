@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { whatsappLink } from "../lib/business";
 import "./buyer-guide.css";
-import WhatsAppIcon from "./whatsapp-icon";
 
 type IconKind = "key" | "plan" | "report" | "home" | "calendar";
 function GuideIcon({ kind }: { kind: IconKind }) {
@@ -100,12 +98,7 @@ export default function BuyerGuide() {
         <div className="guide-press-brand"><p className="guide-eyebrow">ידע מקצועי מהתקשורת</p><span lang="en" dir="ltr">TheMarker</span><small>כתבת רקע · 2014</small></div>
         <div className="guide-press-story"><h3 id="guide-press-title">חוקרים בטכניון: ב-100% מהדירות החדשות בישראל יש ליקויי בנייה</h3><p>כתבת רקע על מחקר שעסק בליקויי בנייה בדירות חדשות ובשאלות של איכות הביצוע והפיקוח.</p><p className="guide-source">רז סמולסקי <span aria-hidden="true">·</span> <time dateTime="2014-02-13">13.02.2014</time> <span aria-hidden="true">·</span> TheMarker</p><a className="guide-press-link" href="https://www.themarker.com/realestate/2014-02-13/ty-article/0000017f-dc45-db5a-a57f-dc6f4ee60000" target="_blank" rel="noreferrer">לקריאת הכתבה המקורית <span aria-hidden="true">←</span></a><small className="guide-press-context">הכתבה מובאת כרקע היסטורי; הנתונים בה אינם מוצגים כנתונים עדכניים. היא אינה כתבה על לויתן הנדסה או המלצה על העסק.</small></div>
       </aside>
-      <section className="guide-contact" id="contact" aria-labelledby="guide-contact-title" data-guide-reveal>
-        <p className="guide-eyebrow">השלב הבא</p>
-        <h3 id="guide-contact-title">לפני קבלת המפתח – דואגים לשקט הנפשי שלכם.</h3>
-        <p>בדיקת דירה חדשה מקבלן תסייע לכם לאתר ליקויי בנייה, להבין את מצב הדירה ולקבל דוח מקצועי ומסודר.</p>
-        <div className="guide-actions"><a className="guide-book" href="/services/new-apartment/#inspection-journey">לתיאום בדיקת דירה חדשה <span aria-hidden="true">←</span></a><a className="guide-whatsapp" href={whatsappLink("שלום, הגעתי מהמדריך לרוכשי דירה באתר לויתן הנדסה. אשמח לקבל פרטים על בדיקת דירה חדשה מקבלן.")} target="_blank" rel="noreferrer"><WhatsAppIcon />דברו איתנו ב־WhatsApp</a></div>
-      </section>
+      <div id="contact" />
       <p className="guide-note">המידע במדריך הוא כללי ואינו תחליף לבדיקה של הנכס המסוים או לייעוץ משפטי. היקף השירות נקבע לפי ההזמנה וההסמכות המתאימות.</p>
     </div>
   </section>;
