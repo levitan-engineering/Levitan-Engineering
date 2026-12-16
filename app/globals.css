@@ -667,3 +667,12 @@ section[id]{scroll-margin-top:112px}
 .customer-reviews .reviews-carousel-track .review-stars{order:-1;font-size:15px}
 .customer-reviews .reviews-carousel-track .customer-review blockquote{font-size:16px;line-height:1.85;margin:12px 0 0}
 @media(max-width:700px){.customer-reviews .reviews-carousel-track{grid-template-rows:auto;grid-auto-columns:88%}.customer-reviews .reviews-carousel-track>.customer-review{padding:22px}}
+
+/* Persistent WhatsApp contact, physically left in both LTR and RTL layouts. */
+.floating-whatsapp{position:fixed;left:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;align-items:center;justify-content:center;width:60px;height:60px;min-height:60px;border:2px solid #fff;border-radius:50%;background:#168349;color:#fff;text-decoration:none;box-shadow:0 4px 18px rgb(0 0 0/.22);transition:background .2s ease,transform .2s ease}
+.floating-whatsapp .business-whatsapp-icon{width:31px;height:31px;min-width:31px}
+.floating-whatsapp:hover{background:#116838;transform:translateY(-2px)}
+.floating-whatsapp:focus-visible{outline:3px solid #b38b48;outline-offset:4px}
+@media(max-width:700px){.floating-whatsapp{left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;min-height:56px}}
+@media(prefers-reduced-motion:reduce){.floating-whatsapp{transition:none}.floating-whatsapp:hover{transform:none}}
+@media print{.floating-whatsapp{display:none}}
